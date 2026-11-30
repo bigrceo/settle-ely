@@ -17,7 +17,7 @@ async function curve() {
   const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
   const up = ys.at(-1) >= ys[0], col = up ? "#8fe3b4" : "#f08a7a";
   $("#curve").innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-    <path d="${d} L400 260 L0 260Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="1.6"/>
+    <path d="${d} L400 260 L0 260Z" fill="url(#g)"/><path class="draw" pathLength="1" d="${d}" fill="none" stroke="${col}" stroke-width="1.8"/>
     <circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3.5" fill="${col}"/>`;
   $("#curvepx").innerHTML = `$${fmt(ys.at(-1))} <span class="${up ? "up" : "down"}">${up ? "+" : ""}${((ys.at(-1) / ys[0] - 1) * 100).toFixed(2)}%</span>`;
 }
