@@ -1,0 +1,10 @@
+{
+  "name": "settle",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*"], "html_handling": "auto-trailing-slash" },
+  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Desk"] }],
+  "vars": { "RPC": "https://rpc.elysium.kinetiq.xyz", "USDC": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65", "TREASURY": "0xE03bf7075c67eFDd2aa04fBbe28A832b1f18ee0E" },
+  "observability": { "enabled": true }
+}
