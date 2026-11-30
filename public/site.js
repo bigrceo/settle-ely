@@ -27,7 +27,12 @@ async function plans() {
 }
 async function board() {
   const b = await fetch("/api/board").then((r) => r.json());
-  const s = b.stats;
+  const s = b.stats, best = b.rows.find((r) => r.open) || b.rows[0];
+  const mid = (await fetch("/api/mids").then((r) => r.json())).BTC;
+  $("#livetxt").innerHTML = best && Math.abs(best.ret) > 0.0005
+    ? `${s.n} challenges on the desk · top account <span class="${best.ret >= 0 ? "up" : "down"}">${best.ret >= 0 ? "+" : ""}${(best.ret * 100).toFixed(2)}%</span> live · BTC $${fmt(mid)}`
+    : `Desk live on HyperCore · BTC-PERP $${fmt(mid)} · ${s.n || 0} challenges opened`;
+  $("#board").style.display = b.rows.length ? "" : "none";
   $("#stats").textContent = `${s.n || 0} accounts opened, ${s.fu || 0} funded, ${s.fills || 0} fills, ${fmt(s.paid || 0)} USDC settled.`;
   $("#boardrows").innerHTML = b.rows.length ? b.rows.slice(0, 10).map((r) => `<tr><td>${r.id}${r.trial ? ' <span class="dim">trial</span>' : ""}</td><td class="dim">${r.phase === "funded" ? "Funded" : r.status === "passed" ? "Passed" : "Challenge"} · $${r.size / 1000}K</td><td style="text-align:right" class="${r.ret >= 0 ? "up" : "down"}">${r.ret >= 0 ? "+" : ""}${(r.ret * 100).toFixed(2)}%</td></tr>`).join("")
     : `<tr><td class="dim" colspan="3">No accounts yet. The first one sets the bar.</td></tr>`;

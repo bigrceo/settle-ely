@@ -4,10 +4,9 @@ import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 INK=(10,11,10); UP=(143,227,180); CREAM=(236,235,228); MUTE=(141,143,136); GOLD=(217,195,140); DEEP=(22,52,38)
 F=lambda n,s: ImageFont.truetype(f"fonts/{n}.ttf", s)
-def mark(d,cx,cy,s,c=UP):
-    P=[(-220,120),(-60,-30),(60,60),(240,-150)]; pts=[(cx+x*s,cy+y*s) for x,y in P]
-    d.line(pts,fill=c,width=int(34*s),joint="curve")
-    for p in (pts[0],pts[-1]): r=17*s; d.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=c)
+def mark(d,cx,cy,s,c=UP):  # candle settled on a base (brand/logo-A)
+    k=s*6; R=lambda a,b,e,f,r=0: d.rounded_rectangle([cx+(a-32)*k,cy+(b-32)*k,cx+(e-32)*k,cy+(f-32)*k],radius=r*k,fill=c)
+    R(30,6,34,14);R(22,14,42,44,2);R(30,44,34,48);R(10,48,54,56,2)
 def glow(W,H,pts):
     g=Image.new("RGB",(W,H),INK); d=ImageDraw.Draw(g)
     for (x,y,r,c) in pts: d.ellipse([x-r,y-r,x+r,y+r], fill=c)
