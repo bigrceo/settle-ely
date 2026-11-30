@@ -27,9 +27,9 @@ async function plans() {
 }
 async function board() {
   const b = await fetch("/api/board").then((r) => r.json());
-  const s = b.stats, best = b.rows.find((r) => r.open) || b.rows[0];
+  const s = b.stats, best = b.rows[0];
   const mid = (await fetch("/api/mids").then((r) => r.json())).BTC;
-  $("#livetxt").innerHTML = best && Math.abs(best.ret) > 0.0005
+  $("#livetxt").innerHTML = best && best.ret > 0.0005
     ? `${s.n} challenges on the desk · top account <span class="${best.ret >= 0 ? "up" : "down"}">${best.ret >= 0 ? "+" : ""}${(best.ret * 100).toFixed(2)}%</span> live · BTC $${fmt(mid)}`
     : `Desk live on HyperCore · BTC-PERP $${fmt(mid)} · ${s.n || 0} challenges opened`;
   $("#board").style.display = b.rows.length ? "" : "none";
