@@ -18,7 +18,11 @@ Aucune date nulle part. Domaine settle.trade pas acheté : utiliser https://sett
 | Bannière | img/x-banner.png (tiers gauche vide pour l'avatar) |
 | Épinglé | le post LIVE |
 
-## Post 1 — article X (couverture img/cover.png)
+## Vidéos (2, sans son, 1920×1080 60 fps, style reference-motion-2)
+- video/opener.mp4 (15 s) : à joindre au post 1.
+- video/live.mp4 (10 s) : post LIVE.
+
+## Post 1 — article X + video/opener.mp4 (couverture img/cover.png)
 Titre : **Trade our size. Get settled in USDC.**
 
 Good traders don't run out of edge. They run out of size.
@@ -55,7 +59,7 @@ The leaderboard and the tape (opens, passes, breaches, settled payouts) are on t
 Try it free on a $10K trial, no wallet needed: settle.qubit-web.workers.dev
 
 ## Hors timeline — soir du lancement
-**T+0 · LIVE** (vidéo video/live.mp4, sans son, à épingler)
+**T+0 · LIVE** (video/live.mp4, sans son, à épingler)
 ```
 we are live.
 
