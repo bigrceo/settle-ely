@@ -1,17 +1,17 @@
 // Motion style copied from reference-motion-2 (giant cropped type, pixel-block wipes, typed phrase with accent word,
 // UI card swarm with camera pull-back, dot matrix, flash cuts, logo lockup). Brand colors only, no sound.
 import { AbsoluteFill, Sequence, interpolate, useCurrentFrame, Easing } from "remotion";
-import { loadFont as sansF } from "@remotion/google-fonts/InterTight";
-import { loadFont as serifF } from "@remotion/google-fonts/InstrumentSerif";
-const { fontFamily: SANS } = sansF("normal", { weights: ["500", "800"] });
-const { fontFamily: SERIF } = serifF();
-const INK = "#0a0b0a", UP = "#8fe3b4", CREAM = "#ecebe4", DOWN = "#f08a7a", DIM = "#8d8f88", GOLD = "#d9c38c";
+import { loadFont as sansF } from "@remotion/google-fonts/ChakraPetch";
+import { loadFont as serifF } from "@remotion/google-fonts/Inter";
+const { fontFamily: SANS } = sansF("normal", { weights: ["500", "700"] });
+const { fontFamily: SERIF } = serifF("normal", { weights: ["500"] });
+const INK = "#0a0b0a", UP = "#8fe3b4", BR = "#3df5a0", CREAM = "#ecebe4", DOWN = "#f08a7a", DIM = "#8d8f88", GOLD = "#d9c38c";
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 const W = 1920, H = 1080;
 
-const Logo = ({ s = 1, c = UP }: any) => (
-  <svg width={64 * s} height={64 * s} viewBox="0 0 64 64"><path fill={c} d="M30 6h4v8h-4zM24 14h16a2 2 0 0 1 2 2v26a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2zM30 44h4v4h-4z" /><rect x="10" y="48" width="44" height="8" rx="2" fill={c} /></svg>
+const Logo = ({ s = 1 }: any) => (
+  <svg width={64 * s} height={64 * s} viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill={BR} /><path fill={INK} d="M30 10h4v7h-4zM24 17h16a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2V19a2 2 0 0 1 2-2zM30 43h4v4h-4z" /><rect x="12" y="47" width="40" height="7" rx="2" fill={INK} /></svg>
 );
 // pixel-block dissolve: grid of squares that switch off in a hashed order
 const Pixels = ({ f, a, b, color = INK, n = 16, invert = false }: any) => {
@@ -32,7 +32,7 @@ const Dots = ({ f, color = "#ffffff14" }: any) => (
 const Glow = ({ y = 1100, c = UP, o = 0.35 }: any) => <div style={{ position: "absolute", left: -200, right: -200, top: y - 300, height: 600, background: `radial-gradient(closest-side, ${c}, transparent)`, opacity: o }} />;
 // giant word that overflows the frame, camera pans across it
 const Giant = ({ f, text, color = CREAM, from = 200, to = -500, size = 520, top = 230 }: any) => (
-  <div style={{ position: "absolute", top, left: interpolate(f, [0, 70], [from, to], { ...cl, easing: Easing.out(Easing.quad) }), fontFamily: SANS, fontWeight: 800, fontSize: size, letterSpacing: -size * 0.04, color, whiteSpace: "nowrap", lineHeight: 1 }}>{text}</div>
+  <div style={{ position: "absolute", top, left: interpolate(f, [0, 70], [from, to], { ...cl, easing: Easing.out(Easing.quad) }), fontFamily: SANS, fontWeight: 700, fontSize: size, letterSpacing: -size * 0.04, color, whiteSpace: "nowrap", lineHeight: 1 }}>{text}</div>
 );
 // small centered phrase, typed, accent word in brand color, with arrow
 const Typed = ({ f, pre, word, post = "", dark = false, arrow = false, size = 64 }: any) => {
@@ -62,18 +62,19 @@ const Ticket = ({ f }: any) => {
   const v = interpolate(f, [10, 60], [0, 10842.5], { ...cl, easing: ease });
   return <div style={{ position: "absolute", left: W / 2 - 330, top: 170, width: 660, background: "#fff", borderRadius: 28, padding: 40, fontFamily: SANS, boxShadow: `0 0 120px ${UP}66`, transform: `scale(${interpolate(f, [0, 20], [0.9, 1], { ...cl, easing: ease })})` }}>
     <div style={{ fontSize: 24, color: "#666" }}>Funded account · $100K</div>
-    <div style={{ fontSize: 110, fontWeight: 800, color: INK, letterSpacing: -4, marginTop: 10 }}>+${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#444", marginTop: 26 }}><span>Your split</span><span style={{ fontWeight: 800 }}>{Math.round(interpolate(f, [30, 70], [80, 90], cl))}%</span></div>
-    <div style={{ marginTop: 30, background: UP, borderRadius: 999, padding: "22px 0", textAlign: "center", fontSize: 28, fontWeight: 800, color: INK }}>{f > 75 ? "Settled in USDC ✓" : "Request payout"}</div>
+    <div style={{ fontSize: 110, fontWeight: 700, color: INK, letterSpacing: -4, marginTop: 10 }}>+${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#444", marginTop: 26 }}><span>Your split</span><span style={{ fontWeight: 700 }}>{Math.round(interpolate(f, [30, 70], [80, 90], cl))}%</span></div>
+    <div style={{ marginTop: 30, background: UP, borderRadius: 999, padding: "22px 0", textAlign: "center", fontSize: 28, fontWeight: 700, color: INK }}>{f > 75 ? "Settled in USDC ✓" : "Request payout"}</div>
   </div>;
 };
 const Lockup = ({ f, sub }: any) => (
-  <AbsoluteFill style={{ background: INK, alignItems: "center", justifyContent: "center" }}>
-    <Glow y={H / 2 + 300} o={interpolate(f, [0, 30], [0, 0.35], cl)} />
-    <div style={{ display: "flex", alignItems: "center", gap: 28, transform: `scale(${interpolate(f, [0, 30], [1.4, 1], { ...cl, easing: ease })})`, filter: `drop-shadow(0 0 ${interpolate(f, [0, 20, 50], [0, 60, 20], cl)}px ${UP})` }}>
-      <Logo s={2.2} /><span style={{ fontFamily: SERIF, fontSize: 150, color: CREAM }}>Settle</span>
+  <AbsoluteFill style={{ background: BR, alignItems: "center", justifyContent: "center" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 36, transform: `scale(${interpolate(f, [0, 24], [1.3, 1], { ...cl, easing: ease })})` }}>
+      <svg width={200} height={200} viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill={INK} /><path fill={BR} d="M30 10h4v7h-4zM24 17h16a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2V19a2 2 0 0 1 2-2zM30 43h4v4h-4z" /><rect x="12" y="47" width="40" height="7" rx="2" fill={BR} /></svg>
+      <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 170, color: INK, letterSpacing: -4 }}>SETTLE</span>
     </div>
-    <div style={{ position: "absolute", top: H / 2 + 120, fontFamily: SANS, fontWeight: 500, fontSize: 38, color: DIM, opacity: interpolate(f, [25, 45], [0, 1], cl) }}>{sub}</div>
+    <div style={{ position: "absolute", top: H / 2 + 150, fontFamily: SERIF, fontWeight: 500, fontSize: 40, color: INK, opacity: interpolate(f, [20, 40], [0, 1], cl) }}>{sub}</div>
+    <Pixels f={f} a={0} b={14} color={INK} />
   </AbsoluteFill>
 );
 const Sh = ({ from, dur, children, bg = INK }: any) => <Sequence from={from} durationInFrames={dur}><Box bg={bg}>{children}</Box></Sequence>;

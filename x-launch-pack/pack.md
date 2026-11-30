@@ -12,7 +12,6 @@ Aucune date nulle part. Domaine settle.trade pas acheté : utiliser https://sett
 | Nom | Settle |
 | Handle | @settledesk (secours @settle_trade, @settleperps) |
 | Bio (128 c.) | Prop trading desk on Elysium. Pass a challenge on live Hyperliquid markets, get funded, keep 80-90% of profit, paid in USDC. |
-| Lien | settle.qubit-web.workers.dev |
 | Localisation | Elysium |
 | Avatar | img/pfp.png |
 | Bannière | img/x-banner.png (tiers gauche vide pour l'avatar) |
