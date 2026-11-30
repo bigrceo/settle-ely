@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SETTLE — funded perps trading on Elysium</title>
+<meta name="description" content="Pass a trading challenge on live Hyperliquid markets, get a funded account, keep up to 90% of profits settled in USDC on Elysium.">
+<meta property="og:title" content="SETTLE — funded perps trading on Elysium"><meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script src="/config.js"></script></head><body>
+<div class="wrap"><nav><a class="brand" href="/">Settle</a><div class="links"><a href="#how">How it works</a><a href="#plans">Challenges</a><a href="#rules">Rules</a><a href="#board">Leaderboard</a></div><a class="btn" href="/desk">Open the desk</a></nav></div>
+<div class="tape"><div id="tape" class="num"></div></div>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1 class="serif">Trade perps.<br>Get <em>funded</em>.<br>Get settled.</h1>
+      <p>A prop trading desk on Elysium. Pass a challenge on live Hyperliquid markets, take a funded account up to $100K, and keep 80 to 90% of the profit, paid in USDC on-chain.</p>
+      <div class="ctas"><a class="btn" href="/desk#buy">Start a challenge from 59 USDC</a><a class="btn ghost" href="/desk#trial">Free trial</a></div>
+    </div>
+    <div class="curve"><svg id="curve" viewBox="0 0 400 260"></svg><div class="cap"><span>BTC-PERP · 24h · HyperCore mid</span><span id="curvepx" class="num"></span></div></div>
+  </div>
+</div>
+<section id="how"><div class="wrap">
+  <h2 class="serif">From challenge to payout</h2>
+  <p class="lead">Every fill prices off the HyperCore order book in real time. Same markets, same tick, no simulator drift.</p>
+  <div class="steps">
+    <div><span class="n">i.</span><h3>Pay in USDC</h3><p>Send the challenge fee in USDC on Elysium. The desk reads the transfer from the chain and opens your account in the same minute.</p></div>
+    <div><span class="n">ii.</span><h3>Hit +8%</h3><p>Trade BTC, ETH, SOL, HYPE and twelve more perps markets up to 10x. Close above the target after three trading days without breaking drawdown.</p></div>
+    <div><span class="n">iii.</span><h3>Trade funded</h3><p>A funded account of the same size opens. Request a payout any time you are flat: 80% of profit, rising 5 points per payout to 90%, settled in USDC.</p></div>
+  </div>
+</div></section>
+<section id="plans"><div class="wrap">
+  <h2 class="serif">Challenges</h2><p class="lead">One phase. One fee. Refunds are not a thing here, payouts are.</p>
+  <table class="plans num" style="margin-top:40px"><thead><tr><th>Account</th><th>Fee</th><th>Profit target</th><th>Max drawdown</th><th>Funded split</th><th></th></tr></thead><tbody id="plantable"></tbody></table>
+</div></section>
+<section id="rules"><div class="wrap">
+  <h2 class="serif">The rules, all of them</h2><p class="lead">Checked on every fill and every fifteen seconds against live marks. Break one and the account closes flat.</p>
+  <div class="rules num">
+    <div><span>Profit target</span><b>+8% closed balance</b></div><div><span>Max drawdown</span><b>8% of starting size, static</b></div>
+    <div><span>Daily loss limit</span><b>4% of the day's opening equity</b></div><div><span>Minimum trading days</span><b>3</b></div>
+    <div><span>Max leverage</span><b>10x account gross</b></div><div><span>Fees</span><b>3.5 bps taker, like HyperCore</b></div>
+    <div><span>Payout split</span><b>80% → 90%</b></div><div><span>Payout asset</span><b>USDC on Elysium</b></div>
+  </div>
+</div></section>
+<section id="board"><div class="wrap twocol">
+  <div><h2 class="serif">Leaderboard</h2><p class="lead" id="stats">Live from the desk.</p>
+    <table class="num" style="margin-top:30px"><thead><tr><th>Account</th><th>Stage</th><th style="text-align:right">Return</th></tr></thead><tbody id="boardrows"><tr><td class="dim" colspan="3">Loading the book…</td></tr></tbody></table></div>
+  <div class="feed"><h2 class="serif">Tape</h2><p class="lead">Fills, passes and settled payouts.</p><ul id="feed" style="margin-top:30px"></ul></div>
+</div></section>
+<div class="wrap"><div class="token" id="token"></div>
+<footer><span>Settle · prop trading on Elysium · chain 99901</span><span>Paper fills on HyperCore marks. Payouts in USDC from the desk treasury.</span></footer></div>
+<script src="/site.js"></script></body></html>

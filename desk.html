@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SETTLE — trading desk</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap" style="max-width:none"><nav><a class="brand" href="/">Settle</a><div class="links" id="accts"></div><div style="display:flex;gap:10px"><button class="btn ghost" id="trialbtn">Free trial</button><button class="btn" id="buybtn">New challenge</button></div></nav></div>
+<div class="desk">
+  <div><div class="dim" style="font-size:13px;margin-bottom:10px">Markets · HyperCore</div><div id="markets" class="num"></div></div>
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
+      <div><span class="serif" style="font-size:34px" id="coin">BTC</span><span class="dim">-PERP</span></div><div class="big num" id="px">—</div></div>
+    <svg class="chart" id="chart" viewBox="0 0 800 300" preserveAspectRatio="none"></svg>
+    <div class="dim" style="font-size:13px;margin:26px 0 4px">Positions</div>
+    <table class="num"><thead><tr><th>Market</th><th>Size</th><th>Entry</th><th>Mark</th><th>PnL</th><th></th></tr></thead><tbody id="pos"></tbody></table>
+    <div class="dim" style="font-size:13px;margin:26px 0 4px">Fills</div>
+    <table class="num"><thead><tr><th>Time</th><th>Market</th><th>Side</th><th>Size</th><th>Price</th><th>Realized</th></tr></thead><tbody id="fills"></tbody></table>
+  </div>
+  <div>
+    <div id="acctpanel"><div class="serif" style="font-size:30px;line-height:1.1">No account on this device.</div><p class="dim" style="margin:12px 0 20px">Start a free trial on $10K, or pay a challenge in USDC on Elysium.</p></div>
+    <div id="ticket" style="display:none">
+      <div class="seg"><button class="buy on" data-s="buy">Long</button><button class="sell" data-s="sell">Short</button></div>
+      <label>Size in USD</label><input id="usd" type="number" min="10" value="1000" class="num">
+      <div class="row dim"><span>Leverage after</span><span id="levafter" class="num">—</span></div>
+      <button class="btn" id="send" style="width:100%;justify-content:center;margin-top:8px">Place market order</button>
+      <div class="err" id="err"></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="buy"><div>
+  <div class="serif" style="font-size:34px">New challenge</div>
+  <p class="dim" style="margin:8px 0 6px">Pay the fee in USDC on Elysium (chain 99901). The desk verifies the transfer on-chain and opens your account.</p>
+  <label>Account size</label><select id="plan"></select>
+  <button class="btn" id="pay" style="width:100%;justify-content:center;margin-top:18px">Connect wallet and pay</button>
+  <label>Already paid? Paste the transaction hash</label><input id="txh" placeholder="0x…"><button class="btn ghost" id="claim" style="margin-top:10px">Verify payment</button>
+  <div class="err" id="buyerr"></div>
+  <p class="dim" style="font-size:13px;margin-top:10px">Treasury <span id="treas" class="num" style="word-break:break-all"></span></p>
+  <button class="btn ghost" onclick="buy.classList.remove('on')" style="margin-top:14px">Close</button>
+</div></div>
+<script src="/desk.js"></script></body></html>
