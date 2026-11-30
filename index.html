@@ -2,14 +2,15 @@
 <title>SETTLE — funded perps trading on Elysium</title>
 <meta name="description" content="Pass a trading challenge on live Hyperliquid markets, get a funded account, keep up to 90% of profits settled in USDC on Elysium.">
 <meta property="og:title" content="SETTLE — funded perps trading on Elysium"><meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script src="/config.js"></script></head><body>
-<div class="wrap"><nav><a class="brand" href="/">Settle</a><div class="links"><a href="#how">How it works</a><a href="#plans">Challenges</a><a href="#rules">Rules</a><a href="#board">Leaderboard</a></div><a class="btn" href="/desk">Open the desk</a></nav></div>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script src="/config.js"></script><meta property="og:description" content="Trade real HyperCore perps markets. Get funded. Get settled in USDC on Elysium."></head><body>
+<div class="wrap"><nav><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Settle</a><div class="links"><a href="#how">How it works</a><a href="#plans">Challenges</a><a href="#rules">Rules</a><a href="#board">Leaderboard</a><a class="soc" data-x target="_blank" rel="noopener">X</a><a class="soc" data-gh target="_blank" rel="noopener">GitHub</a></div><a class="btn" href="/desk">Open the desk</a></nav></div>
 <div class="tape"><div id="tape" class="num"></div></div>
 <div class="wrap">
   <div class="hero">
     <div>
       <h1 class="serif">Trade perps.<br>Get <em>funded</em>.<br>Get settled.</h1>
-      <p>A prop trading desk on Elysium. Pass a challenge on live Hyperliquid markets, take a funded account up to $100K, and keep 80 to 90% of the profit, paid in USDC on-chain.</p>
+      <div class="live num" id="live"><span class="dot"></span><span id="livetxt">Connecting to HyperCore…</span></div>
+      <p>Trade real HyperCore perps markets. Pass the challenge, get a funded account up to $100K, and get 80 to 90% of the profit settled in USDC on Elysium.</p>
       <div class="ctas"><a class="btn" href="/desk#buy">Start a challenge from 59 USDC</a><a class="btn ghost" href="/desk#trial">Free trial</a></div>
     </div>
     <div class="curve"><svg id="curve" viewBox="0 0 400 260"></svg><div class="cap"><span>BTC-PERP · 24h · HyperCore mid</span><span id="curvepx" class="num"></span></div></div>
@@ -43,5 +44,6 @@
   <div class="feed"><h2 class="serif">Tape</h2><p class="lead">Fills, passes and settled payouts.</p><ul id="feed" style="margin-top:30px"></ul></div>
 </div></section>
 <div class="wrap"><div class="token" id="token"></div>
-<footer><span>Settle · prop trading on Elysium · chain 99901</span><span>Paper fills on HyperCore marks. Payouts in USDC from the desk treasury.</span></footer></div>
+<footer><span class="fbrand"><img src="/logo.svg" alt="" width="22" height="22">Settle · prop trading desk on Elysium</span><span><a data-x target="_blank" rel="noopener">X</a> · <a data-gh target="_blank" rel="noopener">GitHub</a> · <a href="/desk">Desk</a></span></footer>
+<script>(()=>{const s=window.SETTLE||{};document.querySelectorAll("[data-x]").forEach(a=>a.href="https://x.com/"+s.x);document.querySelectorAll("[data-gh]").forEach(a=>a.href=s.github)})()</script></div>
 <script src="/site.js"></script></body></html>

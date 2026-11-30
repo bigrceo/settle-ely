@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SETTLE — trading desk</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
-<div class="wrap" style="max-width:none"><nav><a class="brand" href="/">Settle</a><div class="links" id="accts"></div><div style="display:flex;gap:10px"><button class="btn ghost" id="trialbtn">Free trial</button><button class="btn" id="buybtn">New challenge</button></div></nav></div>
+<title>SETTLE — trading desk</title><meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap" style="max-width:none"><nav><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Settle</a><div class="links"><span id="accts" style="display:contents"></span><a class="soc" data-x target="_blank" rel="noopener">X</a><a class="soc" data-gh target="_blank" rel="noopener">GitHub</a></div><div style="display:flex;gap:10px"><button class="btn ghost" id="trialbtn">Free trial</button><button class="btn" id="buybtn">New challenge</button></div></nav></div>
 <div class="desk">
   <div><div class="dim" style="font-size:13px;margin-bottom:10px">Markets · HyperCore</div><div id="markets" class="num"></div></div>
   <div>
@@ -33,4 +33,6 @@
   <p class="dim" style="font-size:13px;margin-top:10px">Treasury <span id="treas" class="num" style="word-break:break-all"></span></p>
   <button class="btn ghost" onclick="buy.classList.remove('on')" style="margin-top:14px">Close</button>
 </div></div>
+<div class="wrap" style="max-width:none"><footer><span class="fbrand"><img src="/logo.svg" alt="" width="22" height="22">Settle · prop trading desk on Elysium</span><span><a data-x target="_blank" rel="noopener">X</a> · <a data-gh target="_blank" rel="noopener">GitHub</a> · <a href="/desk">Desk</a></span></footer>
+</div><script src="/config.js"></script><script>(()=>{const s=window.SETTLE||{};document.querySelectorAll("[data-x]").forEach(a=>a.href="https://x.com/"+s.x);document.querySelectorAll("[data-gh]").forEach(a=>a.href=s.github)})()</script>
 <script src="/desk.js"></script></body></html>
