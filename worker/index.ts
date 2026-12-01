@@ -24,8 +24,14 @@ export default {
   async fetch(req: Request, env: Env) {
     const u = new URL(req.url);
     if (!u.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
+    // The site is also served from settleperps.xyz (GitHub Pages), so the API answers cross-origin.
+    const cors = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type,x-desk-key" };
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     const stub = env.DESK.get(env.DESK.idFromName("book"));
-    return stub.fetch(req);
+    const r = await stub.fetch(req);
+    const out = new Response(r.body, r);
+    for (const [k, v] of Object.entries(cors)) out.headers.set(k, v);
+    return out;
   },
 };
 

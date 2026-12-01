@@ -4,7 +4,7 @@ const usd = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { 
 const store = { get: () => { try { return JSON.parse(localStorage.settle || "[]"); } catch { return []; } }, set: (v) => { try { localStorage.settle = JSON.stringify(v); } catch {} } };
 let cfg, mids = {}, coin = "BTC", side = "buy", acct = null, cur = store.get()[0]?.id;
 
-const api = (p, body, key) => fetch("/api/" + p, { method: body ? "POST" : "GET", headers: { "content-type": "application/json", ...(key ? { "x-desk-key": key } : {}) }, body: body && JSON.stringify(body) }).then((r) => r.json());
+const api = (p, body, key) => fetch(API + "/api/" + p, { method: body ? "POST" : "GET", headers: { "content-type": "application/json", ...(key ? { "x-desk-key": key } : {}) }, body: body && JSON.stringify(body) }).then((r) => r.json());
 const keyOf = (id) => store.get().find((a) => a.id === id)?.key;
 function remember(id, key) { const l = store.get().filter((a) => a.id !== id); l.unshift({ id, key }); store.set(l); cur = id; }
 
