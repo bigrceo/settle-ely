@@ -70,8 +70,8 @@ const Ticket = ({ f }: any) => {
 const Lockup = ({ f, sub }: any) => (
   <AbsoluteFill style={{ background: BR, alignItems: "center", justifyContent: "center" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 36, transform: `scale(${interpolate(f, [0, 24], [1.3, 1], { ...cl, easing: ease })})` }}>
-      <svg width={200} height={200} viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill={INK} /><path fill={BR} d="M30 10h4v7h-4zM24 17h16a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2V19a2 2 0 0 1 2-2zM30 43h4v4h-4z" /><rect x="12" y="47" width="40" height="7" rx="2" fill={BR} /></svg>
-      <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 170, color: INK, letterSpacing: -4 }}>SETTLE</span>
+      <svg width={260} height={182} viewBox="0 0 100 70"><rect x="81" y="1" width="8" height="8" fill={INK} /><rect x="91" y="1" width="8" height="8" fill={INK} /><rect x="71" y="11" width="8" height="8" fill={INK} /><rect x="81" y="11" width="8" height="8" fill={INK} /><rect x="61" y="21" width="8" height="8" fill={INK} /><rect x="71" y="21" width="8" height="8" fill={INK} /><rect x="1" y="31" width="8" height="8" fill={INK} /><rect x="11" y="31" width="8" height="8" fill={INK} /><rect x="51" y="31" width="8" height="8" fill={INK} /><rect x="61" y="31" width="8" height="8" fill={INK} /><rect x="11" y="41" width="8" height="8" fill={INK} /><rect x="21" y="41" width="8" height="8" fill={INK} /><rect x="41" y="41" width="8" height="8" fill={INK} /><rect x="51" y="41" width="8" height="8" fill={INK} /><rect x="21" y="51" width="8" height="8" fill={INK} /><rect x="31" y="51" width="8" height="8" fill={INK} /><rect x="41" y="51" width="8" height="8" fill={INK} /><rect x="31" y="61" width="8" height="8" fill={INK} /></svg>
+      <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 190, color: INK, letterSpacing: -2 }}>settle</span>
     </div>
     <div style={{ position: "absolute", top: H / 2 + 150, fontFamily: SERIF, fontWeight: 500, fontSize: 40, color: INK, opacity: interpolate(f, [20, 40], [0, 1], cl) }}>{sub}</div>
     <Pixels f={f} a={0} b={14} color={INK} />
