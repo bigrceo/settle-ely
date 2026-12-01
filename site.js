@@ -4,7 +4,7 @@ const ago = (t) => { const s = (Date.now() - t) / 1000; return s < 60 ? "now" : 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 async function tape() {
-  const m = await fetch("/api/mids").then((r) => r.json());
+  const m = await fetch(API + "/api/mids").then((r) => r.json());
   const h = Object.entries(m).map(([c, p]) => `<span><b>${c}-PERP</b>${fmt(p)}</span>`).join("");
   $("#tape").innerHTML = h + h;
 }
@@ -22,13 +22,13 @@ async function curve() {
   $("#curvepx").innerHTML = `$${fmt(ys.at(-1))} <span class="${up ? "up" : "down"}">${up ? "+" : ""}${((ys.at(-1) / ys[0] - 1) * 100).toFixed(2)}%</span>`;
 }
 async function plans() {
-  const c = await fetch("/api/config").then((r) => r.json());
+  const c = await fetch(API + "/api/config").then((r) => r.json());
   $("#plantable").innerHTML = Object.entries(c.plans).map(([k, p]) => `<tr><td>$${p.size / 1000}K</td><td>${p.fee} USDC</td><td>$${fmt(p.size * c.rules.target)}</td><td>$${fmt(p.size * c.rules.maxDD)}</td><td>80 → 90%</td><td style="text-align:right"><a class="btn ghost" href="/desk#buy=${k}">Start</a></td></tr>`).join("");
 }
 async function board() {
-  const b = await fetch("/api/board").then((r) => r.json());
+  const b = await fetch(API + "/api/board").then((r) => r.json());
   const s = b.stats, best = b.rows[0];
-  const mid = (await fetch("/api/mids").then((r) => r.json())).BTC;
+  const mid = (await fetch(API + "/api/mids").then((r) => r.json())).BTC;
   $("#livetxt").innerHTML = best && best.ret > 0.0005
     ? `${s.n} challenges on the desk · top account <span class="${best.ret >= 0 ? "up" : "down"}">${best.ret >= 0 ? "+" : ""}${(best.ret * 100).toFixed(2)}%</span> live · BTC $${fmt(mid)}`
     : `Desk live on HyperCore · BTC-PERP $${fmt(mid)} · ${s.n || 0} challenges opened`;
