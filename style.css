@@ -141,3 +141,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;ba
 .hero p{margin:22px 0 28px}
 .curve svg{max-height:62vh}
 @media(max-width:900px){.hero{min-height:0}}
+
+/* hero chart bleeds into the page: no frame, edges fade out */
+.curve svg{overflow:visible;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 92%,transparent)}
+.curve .loading{stroke-dasharray:.25 .75;animation:load 1.4s linear infinite;opacity:.6}
+@keyframes load{to{stroke-dashoffset:-1}}
+.curve .pulse{animation:pulse2 1.6s ease-in-out infinite}
+@keyframes pulse2{50%{opacity:.35}}
