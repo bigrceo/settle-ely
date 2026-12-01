@@ -118,7 +118,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;ba
 .navbar,.tape,section,.hero,footer,.token,.desk{position:relative;z-index:1}
 .bigword{height:220px;margin:40px 0 0;position:relative;z-index:1}
 .bigword canvas{width:100%;height:100%;display:block}
-.fbrand img{display:none}
+
 @media(max-width:900px){.bigword{height:110px}}
 
 /* ARENA header: floating glass bar, pixel mark + name, pill nav, round icon buttons */
