@@ -102,6 +102,6 @@ export const Live = () => (
     <Sh from={70} dur={70}>{(f: number) => <><Giant f={f} text="LIVE" color={UP} from={260} to={40} size={680} top={170} /><Pixels f={f} a={0} b={12} color={UP} /></>}</Sh>
     <Sh from={140} dur={90}>{(f: number) => <><Dots f={f} /><Swarm f={f} /></>}</Sh>
     <Sh from={230} dur={90} bg="#f4f3ee">{(f: number) => <Typed f={f} pre="The desk is " word="open" post=". Free trial on $10K" dark />}</Sh>
-    <Sh from={320} dur={160}>{(f: number) => <Lockup f={f} sub="settle.qubit-web.workers.dev" />}</Sh>
+    <Sh from={320} dur={160}>{(f: number) => <Lockup f={f} sub="settleperps.xyz" />}</Sh>
   </AbsoluteFill>
 );

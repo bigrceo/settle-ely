@@ -4,7 +4,7 @@
 Une phrase par ligne. Minuscules OK. Pas d'exclamation, pas de fusée, un emoji max.
 Bannis : moon, gem, 100x, APY, rendement, "up to", "guaranteed", audited, holders, ape.
 À la place : trading, desk, perps, markets, funded, USDC, settled, HyperCore, payout.
-Aucune date nulle part. Domaine settle.trade pas acheté : utiliser https://settle.qubit-web.workers.dev dans TOUS les textes.
+Aucune date nulle part. Domaine settle.trade pas acheté : utiliser https://settleperps.xyz dans TOUS les textes.
 
 ## Profil
 | | |
@@ -55,7 +55,7 @@ Pass and a funded account of the same size opens. Request a payout whenever you'
 **In public**
 The leaderboard and the tape (opens, passes, breaches, settled payouts) are on the homepage. Anyone can check.
 
-Try it free on a $10K trial, no wallet needed: settle.qubit-web.workers.dev
+Try it free on a $10K trial, no wallet needed: settleperps.xyz
 
 ## Hors timeline — soir du lancement
 **T+0 · LIVE** (video/live.mp4, sans son, à épingler)
@@ -65,7 +65,7 @@ we are live.
 trade perps on live hyperliquid markets.
 pass the challenge, get funded, get settled in USDC on elysium.
 
-settle.qubit-web.workers.dev
+settleperps.xyz
 
 CA:
 ```
@@ -76,6 +76,6 @@ CA:
 ```
 
 ## Récurrents
-- img/T3-board.png — `every account on the desk is ranked in public.\nreturns, passes, settled payouts.\nsettle.qubit-web.workers.dev`
+- img/T3-board.png — `every account on the desk is ranked in public.\nreturns, passes, settled payouts.\nsettleperps.xyz`
 - img/T4-update.png — `[x] challenges open on the desk.\n[y] USDC settled to funded traders.\nfree trial still open on $10K.` (remplir avec /api/board)
 - Chaque payout réglé : capture de la tx Elysium + `[x] USDC settled to a funded trader. on-chain, as promised.`

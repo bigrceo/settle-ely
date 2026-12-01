@@ -11,7 +11,7 @@ def glow(W,H,pts):
     g=Image.new("RGB",(W,H),INK); d=ImageDraw.Draw(g)
     for (x,y,r,c) in pts: d.ellipse([x-r,y-r,x+r,y+r], fill=c)
     return g.filter(ImageFilter.GaussianBlur(min(W,H)//5))
-FOOT="settle.qubit-web.workers.dev  ·  on Elysium"
+FOOT="settleperps.xyz  ·  on Elysium"
 def post(name,label,l1,l2,body,W=1600,H=900):
     im=glow(W,H,[(W*0.85,H*0.2,H*0.45,DEEP)]); d=ImageDraw.Draw(im)
     d.text((90,80),label,font=F("inter-sb",26),fill=GOLD)
