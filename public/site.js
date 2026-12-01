@@ -13,11 +13,11 @@ async function curve() {
   const c = await fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ type: "candleSnapshot", req: { coin: "BTC", interval: "15m", startTime: now - 864e5, endTime: now } }) }).then((r) => r.json());
   const ys = c.map((k) => +k.c), lo = Math.min(...ys), hi = Math.max(...ys);
-  const pts = ys.map((y, i) => [(i / (ys.length - 1)) * 400, 240 - ((y - lo) / (hi - lo || 1)) * 220]);
+  const pts = ys.map((y, i) => [(i / (ys.length - 1)) * 400, 370 - ((y - lo) / (hi - lo || 1)) * 350]);
   const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
   const up = ys.at(-1) >= ys[0], col = up ? "#8fe3b4" : "#f08a7a";
   $("#curve").innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-    <path d="${d} L400 260 L0 260Z" fill="url(#g)"/><path class="draw" pathLength="1" d="${d}" fill="none" stroke="${col}" stroke-width="1.8"/>
+    <path d="${d} L400 380 L0 380Z" fill="url(#g)"/><path class="draw" pathLength="1" d="${d}" fill="none" stroke="${col}" stroke-width="1.8"/>
     <circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3.5" fill="${col}"/>`;
   $("#curvepx").innerHTML = `$${fmt(ys.at(-1))} <span class="${up ? "up" : "down"}">${up ? "+" : ""}${((ys.at(-1) / ys[0] - 1) * 100).toFixed(2)}%</span>`;
 }
