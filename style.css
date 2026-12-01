@@ -120,3 +120,18 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;ba
 .bigword canvas{width:100%;height:100%;display:block}
 .fbrand img{display:none}
 @media(max-width:900px){.bigword{height:110px}}
+
+/* ARENA header: floating glass bar, pixel mark + name, pill nav, round icon buttons */
+.hdr{position:sticky;top:12px;z-index:40;max-width:1240px;margin:12px auto 0;padding:0 24px}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 8px 0 16px;border-radius:16px;background:rgba(10,11,10,.62);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.08)}
+.hdr .brand{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:21px;letter-spacing:.02em;color:var(--ink)}
+.mk-px{fill:var(--brand)}
+.pillnav{display:flex;gap:2px;padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02)}
+.pillnav a{font-family:"Chakra Petch",sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--dim);padding:7px 12px;border-radius:8px}
+.pillnav a:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.1);color:var(--dim)}
+.ico:hover{color:var(--ink)}
+.ico.sm{width:34px;height:34px;display:inline-grid;margin-left:6px}
+.hdr .btn{padding:11px 16px;border-radius:12px}
+@media(max-width:900px){.pillnav{display:none}.hdr{padding:0 12px}.hdr .ico{display:none}.hdr .btn{padding:9px 11px;font-size:11px}}
